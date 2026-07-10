@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Recipe Reel — install and run it locally</title>
+<meta name="description" content="Turn YouTube cooking videos, recipe pages, photos, or pasted text into animated, panel-by-panel visual recipes. Free, open source, runs on your own computer." />
+<style>
+:root {
+  --ink: #33241a; --paper: #f8efdd; --paper-deep: #f1e3c8; --card: #fffaf0;
+  --accent: #d9542f; --accent-deep: #b73f20; --blue: #4f7ba8; --gold: #e8a83c;
+  --shadow: #d9c8a6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(217,84,47,.06), transparent 40%),
+    radial-gradient(circle at 88% 92%, rgba(79,123,168,.07), transparent 40%),
+    var(--paper);
+  color: var(--ink); line-height: 1.6;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+header.site { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
+header.site svg { width: 40px; height: 40px; }
+header.site .name { font-family: Georgia, serif; font-weight: 700; font-size: 1.4rem; }
+h1 { font-family: Georgia, serif; font-size: clamp(2.2rem, 7vw, 3.2rem); line-height: 1.08; }
+h1 em { color: var(--accent); }
+.sub { margin-top: 14px; font-size: 1.08rem; opacity: .85; max-width: 54ch; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.pill { border: 2.5px solid var(--ink); border-radius: 999px; background: var(--card); padding: 6px 14px; font-size: .86rem; font-weight: 600; }
+h2 { font-family: Georgia, serif; font-size: 1.55rem; margin: 52px 0 14px; display: flex; align-items: center; gap: 12px; }
+h2::after { content: ""; flex: 1; border-top: 3px solid var(--ink); opacity: .18; border-radius: 2px; }
+h3 { font-family: Georgia, serif; font-size: 1.12rem; margin: 22px 0 6px; }
+p + p { margin-top: 10px; }
+.card {
+  background: var(--card); border: 3px solid var(--ink); border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--shadow); padding: 20px 22px; margin: 16px 0;
+}
+.step { display: flex; gap: 16px; align-items: flex-start; margin: 18px 0; }
+.step-num {
+  flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--accent); color: #fff; border: 3px solid var(--ink);
+  display: grid; place-items: center; font-weight: 800; box-shadow: 2px 2px 0 var(--ink);
+}
+pre {
+  background: #2c2320; color: #f4e9d0; border-radius: 12px; border: 3px solid var(--ink);
+  padding: 14px 16px; overflow-x: auto; font-size: .88rem; line-height: 1.55; margin: 10px 0;
+}
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+p code, li code { background: var(--paper-deep); padding: 2px 7px; border-radius: 6px; font-size: .88em; }
+ul, ol { padding-left: 22px; margin: 8px 0; }
+li { margin: 6px 0; }
+.disclaimer {
+  background: #fdf0e4; border: 3px solid var(--accent); border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--shadow); padding: 20px 22px; margin: 16px 0;
+}
+.disclaimer h3 { margin-top: 0; color: var(--accent-deep); }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .92rem; }
+th, td { border: 2.5px solid var(--ink); padding: 9px 12px; text-align: left; vertical-align: top; }
+th { background: var(--paper-deep); font-family: Georgia, serif; }
+td.yes { color: #2e6b34; font-weight: 700; }
+td.no { color: var(--accent-deep); font-weight: 700; }
+a { color: var(--accent-deep); font-weight: 600; }
+footer { margin-top: 60px; padding-top: 20px; border-top: 3px dashed rgba(51,36,26,.3); font-size: .88rem; opacity: .75; }
+.scene-demo { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+.scene-demo .panel {
+  flex: 1 1 150px; max-width: 220px; background: var(--card);
+  border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 var(--shadow); overflow: hidden;
+}
+.scene-demo svg { display: block; width: 100%; height: auto; background: linear-gradient(180deg, #fdf6e6, #f6e9cf); }
+.scene-demo .cap { padding: 8px 12px; font-size: .8rem; font-weight: 600; border-top: 3px solid var(--ink); }
+@keyframes stir { 0%,100% { transform: rotate(-16deg) translateX(-6px);} 50% { transform: rotate(16deg) translateX(6px);} }
+@keyframes flick { from { transform: scaleY(.85);} to { transform: scaleY(1.12);} }
+@keyframes proof { from { transform: scale(.84);} to { transform: scale(1.05);} }
+.demo-stir, .demo-flame, .demo-proof { transform-box: fill-box; transform-origin: center; }
+.demo-stir { animation: stir 1.6s ease-in-out infinite; transform-origin: 50% 90%; }
+.demo-flame { animation: flick .5s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.demo-proof { animation: proof 4s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#fffaf0" stroke="#33241a" stroke-width="2.6"/><circle cx="20" cy="20" r="10" fill="none" stroke="#33241a" stroke-width="2" opacity=".45"/><path d="M8 6v10M12 6v10M10 6v22" fill="none" stroke="#d9542f" stroke-width="2.6" stroke-linecap="round"/><path d="M30 6c-2.5 0-3.5 3-3.5 6.5 0 2.5 1.5 3.5 2.5 3.5V28" fill="none" stroke="#d9542f" stroke-width="2.6" stroke-linecap="round"/></svg>
+  <span class="name">Recipe Reel</span>
+</header>
+
+<h1>Cook with your <em>eyes</em>.</h1>
+<p class="sub">Recipe Reel turns a YouTube cooking video, any recipe web page, a photo of a recipe, or pasted text into an animated, panel-by-panel visual recipe. It is free, open source, and runs entirely on your own computer.</p>
+<div class="pill-row">
+  <span class="pill">YouTube videos</span>
+  <span class="pill">Recipe websites</span>
+  <span class="pill">Photos and screenshots</span>
+  <span class="pill">Pasted text or transcripts</span>
+</div>
+
+<div class="scene-demo">
+  <div class="panel">
+    <svg viewBox="0 0 200 150"><rect x="0" y="122" width="200" height="6" rx="3" fill="#33241a" opacity=".85"/><path d="M48 78 a52 37 0 0 0 104 0 Z" fill="#4f7ba8" stroke="#33241a" stroke-width="4"/><ellipse cx="100" cy="78" rx="52" ry="10" fill="#3d618a" stroke="#33241a" stroke-width="4"/><rect x="84" y="113" width="32" height="8" rx="3" fill="#3d618a" stroke="#33241a" stroke-width="3.5"/><ellipse cx="100" cy="78" rx="34" ry="7" fill="#fdf3dd" stroke="#e0bd7d" stroke-width="3"/><g class="demo-stir"><rect x="96" y="8" width="9" height="74" rx="4.5" fill="#b5804a" stroke="#33241a" stroke-width="3.5"/><ellipse cx="100.5" cy="84" rx="12" ry="8" fill="#b5804a" stroke="#33241a" stroke-width="3.5"/></g></svg>
+    <div class="cap">Mix the batter</div>
+  </div>
+  <div class="panel">
+    <svg viewBox="0 0 200 150"><rect x="0" y="122" width="200" height="6" rx="3" fill="#33241a" opacity=".85"/><rect x="46" y="60" width="96" height="40" rx="6" fill="#c3cad3" stroke="#33241a" stroke-width="4"/><rect x="142" y="70" width="42" height="9" rx="4.5" fill="#33241a"/><ellipse cx="94" cy="60" rx="48" ry="7" fill="#8f99a6" stroke="#33241a" stroke-width="4"/><path class="demo-flame" d="M66 118 q-6 -12 4 -16 q8 -4 6 -14 q10 8 4 20 q-3 8 -14 10" fill="#f08a2e" stroke="#e04f26" stroke-width="2.5"/><path class="demo-flame" style="animation-delay:.2s" d="M92 118 q-6 -12 4 -16 q8 -4 6 -14 q10 8 4 20 q-3 8 -14 10" fill="#f08a2e" stroke="#e04f26" stroke-width="2.5"/><path class="demo-flame" style="animation-delay:.35s" d="M118 118 q-6 -12 4 -16 q8 -4 6 -14 q10 8 4 20 q-3 8 -14 10" fill="#f08a2e" stroke="#e04f26" stroke-width="2.5"/></svg>
+    <div class="cap">Warm it gently</div>
+  </div>
+  <div class="panel">
+    <svg viewBox="0 0 200 150"><rect x="0" y="122" width="200" height="6" rx="3" fill="#33241a" opacity=".85"/><path d="M28 92 a50 36 0 0 0 100 0 Z" fill="#4f7ba8" stroke="#33241a" stroke-width="4"/><ellipse cx="78" cy="92" rx="50" ry="10" fill="#3d618a" stroke="#33241a" stroke-width="4"/><g class="demo-proof"><path d="M38 92 a40 26 0 0 1 80 0 z" fill="#f2d9a4" stroke="#33241a" stroke-width="4"/></g><circle cx="158" cy="46" r="26" fill="#fdf3dd" stroke="#33241a" stroke-width="4"/><line x1="158" y1="46" x2="158" y2="28" stroke="#33241a" stroke-width="4" stroke-linecap="round"/><line x1="158" y1="46" x2="170" y2="46" stroke="#33241a" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>
+    <div class="cap">Let the dough rise</div>
+  </div>
+</div>
+
+<h2>What you need</h2>
+<div class="card">
+  <ul>
+    <li><strong>Node.js 18 or newer</strong> — the app has zero dependencies, so Node itself is the only install.</li>
+    <li><strong>An AI backend</strong> — one of the two options below. The AI is what reads your video, page, photo, or text and redraws it as a visual recipe, so every input method needs it.</li>
+  </ul>
+</div>
+
+<div class="disclaimer">
+  <h3>API key disclaimer — read before installing</h3>
+  <p>Recipe Reel does not ship with any AI access of its own. <strong>All four input methods (video link, website link, photo, pasted text) require an AI backend</strong>, and you must bring one of these two:</p>
+  <table>
+    <tr><th>Option</th><th>API key needed?</th><th>How it is billed</th></tr>
+    <tr>
+      <td><strong>Claude Code</strong> installed and logged in on the same computer</td>
+      <td class="yes">No API key needed</td>
+      <td>Covered by your existing Claude subscription. The server detects the <code>claude</code> command automatically — zero configuration.</td>
+    </tr>
+    <tr>
+      <td><strong>Anthropic API key</strong> (from <a href="https://platform.claude.com">platform.claude.com</a>)</td>
+      <td class="no">Yes</td>
+      <td>Pay per use, billed to whoever owns the key. Set it as the <code>ANTHROPIC_API_KEY</code> environment variable, or paste it in the app's Settings (gear icon) where it stays in your own browser.</td>
+    </tr>
+  </table>
+  <p><strong>Cost warning:</strong> an API key is metered. Never start the server with a shared <code>ANTHROPIC_API_KEY</code> on a machine other people can reach — everyone who uses the app would spend from that key. The server binds to localhost by default for exactly this reason. If you share access with others, have each person paste their own key in Settings instead.</p>
+  <p><strong>Privacy note:</strong> whatever you submit (the video description, page text, your photo, or pasted text) is sent to Anthropic's Claude to generate the recipe. Nothing else leaves your machine.</p>
+</div>
+
+<h2>Install and run</h2>
+
+<div class="step">
+  <div class="step-num">1</div>
+  <div>
+    <h3 style="margin-top:4px">Install Node.js (18+)</h3>
+    <p>Download it from <a href="https://nodejs.org">nodejs.org</a>, or on a Mac with Homebrew:</p>
+    <pre><code>brew install node</code></pre>
+    <p>Check your version with <code>node --version</code> — it must be 18 or higher.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">2</div>
+  <div>
+    <h3 style="margin-top:4px">Get the code</h3>
+    <pre><code>git clone https://github.com/apprenticediary/recipeBook.git
+cd recipeBook</code></pre>
+    <p>No <code>npm install</code> needed — there are no dependencies.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">3</div>
+  <div>
+    <h3 style="margin-top:4px">Choose your AI backend</h3>
+    <p><strong>Option A — Claude Code (no API key):</strong> if you already use <a href="https://claude.com/claude-code">Claude Code</a>, just make sure you are logged in. Done — the server will find it.</p>
+    <p><strong>Option B — API key:</strong> create a key at <a href="https://platform.claude.com">platform.claude.com</a>, then either export it before starting the server, or skip this and paste it later in the app's Settings:</p>
+    <pre><code>export ANTHROPIC_API_KEY="sk-ant-..."</code></pre>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">4</div>
+  <div>
+    <h3 style="margin-top:4px">Start the server</h3>
+    <pre><code>node server.js</code></pre>
+    <p>Then open <a href="http://localhost:3456">http://localhost:3456</a> in any browser.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-num">5</div>
+  <div>
+    <h3 style="margin-top:4px">Optional: use it from your phone</h3>
+    <p>The server only listens on localhost by default (so nobody on your network can spend your AI backend). To open it from a phone on the same Wi-Fi, opt in explicitly:</p>
+    <pre><code>HOST=0.0.0.0 node server.js</code></pre>
+    <p>Then browse to <code>http://&lt;your-computer-ip&gt;:3456</code> on the phone. It works in any Android or iOS browser.</p>
+  </div>
+</div>
+
+<h2>How to use it</h2>
+<div class="card">
+  <ul>
+    <li><strong>From a link</strong> — paste a YouTube cooking video or any recipe web page URL and press Visualize.</li>
+    <li><strong>From a photo</strong> — snap a cookbook page, printed recipe, or screenshot. Handwritten notes in the margins are read too, and they override the printed text.</li>
+    <li><strong>Paste the text</strong> — drop in a written recipe, rough notes, or a video transcript, even without punctuation.</li>
+  </ul>
+  <p>Every recipe comes back as a checkable ingredient list plus animated comic panels — one per step, each with a vivid description, exact quantities, a duration tag, and the sensory cue that tells you the step is done. Press <strong>Cook mode</strong> for a full-screen, one-step-at-a-time view with big buttons and swipe navigation, made for propping your phone on the counter.</p>
+</div>
+
+<h2>Troubleshooting</h2>
+<div class="card">
+  <ul>
+    <li><strong>"claude CLI exited" or AI errors</strong> — you have neither Claude Code logged in nor an API key configured. Revisit step 3.</li>
+    <li><strong>A YouTube video returns a thin recipe</strong> — YouTube blocks transcript downloads from some networks. The app falls back to the video description and any recipe pages linked from it. If the description has neither, use the Paste the text method with the video's transcript (open the video on YouTube, choose "Show transcript", copy, paste).</li>
+    <li><strong>Old Node version errors</strong> — run <code>node --version</code>; anything below 18 will fail. Install a current Node.</li>
+    <li><strong>Extraction takes a while</strong> — one to two minutes is normal; the AI is reading the whole source and writing every panel.</li>
+  </ul>
+</div>
+
+<footer>
+  <p>Recipe Reel — open source, no tracking, no accounts. Your recipes are processed by the AI backend you configure and are never stored by the app. Source code: <a href="https://github.com/apprenticediary/recipeBook">github.com/apprenticediary/recipeBook</a></p>
+</footer>
+
+</div>
+</body>
+</html>

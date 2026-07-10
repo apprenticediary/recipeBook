@@ -1,0 +1,12 @@
+# Secrets and local config — never commit
+.env
+.env.*
+*.pem
+*.key
+
+# Claude Code local session settings (contains machine-specific allowlists)
+.claude/settings.local.json
+
+# OS / editor noise
+.DS_Store
+node_modules/

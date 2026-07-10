@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#1f1a17" />
+<title>Recipe Reel — see every step</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <button class="brand" id="brand-home" aria-label="Home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" class="bm-plate"/><circle cx="20" cy="20" r="10" class="bm-inner"/><path d="M8 6v10M12 6v10M10 6v22" class="bm-fork"/><path d="M30 6c-2.5 0-3.5 3-3.5 6.5 0 2.5 1.5 3.5 2.5 3.5V28" class="bm-knife"/></svg>
+    </span>
+    <span class="brand-name">Recipe Reel</span>
+  </button>
+  <button class="icon-btn" id="btn-settings" aria-label="Settings">
+    <svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm8.5 3.5c0 .6-.05 1.1-.15 1.65l2 1.55-2 3.45-2.35-.95c-.85.7-1.5 1.05-2.5 1.4L15 21.5H9l-.5-2.4c-1-.35-1.65-.7-2.5-1.4l-2.35.95-2-3.45 2-1.55A8.6 8.6 0 0 1 3.5 12c0-.6.05-1.1.15-1.65l-2-1.55 2-3.45 2.35.95c.85-.7 1.5-1.05 2.5-1.4L9 2.5h6l.5 2.4c1 .35 1.65.7 2.5 1.4l2.35-.95 2 3.45-2 1.55c.1.55.15 1.05.15 1.65Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+
+<!-- ============================== HOME ============================== -->
+<main id="screen-home" class="screen">
+  <section class="hero">
+    <h1>Cook with your <em>eyes</em>.</h1>
+    <p class="hero-sub">Drop in a YouTube video or snap a photo of any recipe. Recipe Reel redraws it as an animated, panel-by-panel visual story.</p>
+  </section>
+
+  <section class="input-card">
+    <div class="card-head">
+      <span class="card-glyph" aria-hidden="true">
+        <svg viewBox="0 0 48 34"><rect x="1.5" y="1.5" width="45" height="31" rx="8" class="yt-body"/><path d="M20 10.5v13l11-6.5z" class="yt-play"/></svg>
+      </span>
+      <div>
+        <h2>From a link</h2>
+        <p>A YouTube video or any recipe web page</p>
+      </div>
+    </div>
+    <form id="form-youtube" class="row">
+      <input id="input-url" type="url" inputmode="url" placeholder="YouTube video or recipe page URL..." autocomplete="off" required />
+      <button type="submit" class="btn-primary">Visualize</button>
+    </form>
+  </section>
+
+  <div class="or-divider" aria-hidden="true"><span>or</span></div>
+
+  <section class="input-card">
+    <div class="card-head">
+      <span class="card-glyph" aria-hidden="true">
+        <svg viewBox="0 0 48 40"><rect x="1.5" y="8" width="45" height="30" rx="7" class="cam-body"/><path d="M15 8l3.5-6h11L33 8" class="cam-top"/><circle cx="24" cy="23" r="8.5" class="cam-lens"/><circle cx="24" cy="23" r="4" class="cam-iris"/></svg>
+      </span>
+      <div>
+        <h2>From a photo</h2>
+        <p>Snap a cookbook page, recipe card or screenshot</p>
+      </div>
+    </div>
+    <input type="file" id="input-photo" accept="image/*" hidden />
+    <button type="button" id="btn-photo" class="btn-primary btn-wide">Take or choose a photo</button>
+    <div id="photo-preview" class="photo-preview" hidden>
+      <img id="photo-preview-img" alt="Selected recipe photo" />
+      <div class="preview-actions">
+        <button type="button" id="btn-photo-go" class="btn-primary">Visualize this recipe</button>
+        <button type="button" id="btn-photo-clear" class="btn-ghost">Remove</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="or-divider" aria-hidden="true"><span>or</span></div>
+
+  <section class="input-card">
+    <div class="card-head">
+      <span class="card-glyph" aria-hidden="true">
+        <svg viewBox="0 0 48 40"><rect x="4" y="1.5" width="40" height="37" rx="6" class="txt-body"/><path d="M12 11h24M12 18h24M12 25h16" class="txt-lines"/><path d="M31 31l10-10 4 4-10 10-5 1z" class="txt-pen"/></svg>
+      </span>
+      <div>
+        <h2>Paste the text</h2>
+        <p>A written recipe, notes, or a video transcript</p>
+      </div>
+    </div>
+    <form id="form-text">
+      <textarea id="input-text" rows="5" placeholder="Paste the whole recipe or transcript here..." required></textarea>
+      <button type="submit" class="btn-primary btn-wide">Visualize</button>
+    </form>
+  </section>
+
+  <div id="home-error" class="error-card" hidden></div>
+</main>
+
+<!-- ============================ LOADING ============================= -->
+<main id="screen-loading" class="screen" hidden>
+  <div class="loading-stage">
+    <div id="loading-scene" class="loading-scene"></div>
+    <h2 id="loading-status">Reading your recipe...</h2>
+    <p class="loading-hint">The kitchen artist is sketching your panels. This usually takes a minute or two.</p>
+    <div class="loading-track"><div class="loading-fill"></div></div>
+    <button type="button" id="btn-cancel" class="btn-ghost">Cancel</button>
+  </div>
+</main>
+
+<!-- ============================ RECIPE ============================== -->
+<main id="screen-recipe" class="screen" hidden>
+  <section class="recipe-hero">
+    <p class="recipe-source" id="recipe-source"></p>
+    <h1 id="recipe-title"></h1>
+    <p class="recipe-tagline" id="recipe-tagline"></p>
+    <div class="meta-chips" id="recipe-meta"></div>
+  </section>
+
+  <section class="ingredients">
+    <h2 class="section-title"><span>Ingredients</span></h2>
+    <ul id="ingredient-list" class="ingredient-list"></ul>
+  </section>
+
+  <section class="strip">
+    <h2 class="section-title"><span>The story, step by step</span></h2>
+    <div id="panel-strip" class="panel-strip"></div>
+  </section>
+
+  <section id="recipe-notes-wrap" class="notes" hidden>
+    <h2 class="section-title"><span>Good to know</span></h2>
+    <p id="recipe-notes"></p>
+  </section>
+
+  <div class="recipe-actions">
+    <button type="button" id="btn-restart" class="btn-ghost">New recipe</button>
+  </div>
+
+  <button type="button" id="btn-cook" class="fab">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5c.5-2 3-2 3.5-.5.6-1.8 3.4-1.4 3.5.5 2.3-.6 3.8 1.6 2.6 3.4-.5.8-1.4 1.1-1.6 1.1v7a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-7c-.4 0-1.2-.3-1.7-1.1C4.2 6 5.3 4.2 7 4.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 15h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    Cook mode
+  </button>
+</main>
+
+<!-- =========================== COOK MODE ============================ -->
+<div id="cook-overlay" class="cook-overlay" hidden>
+  <div class="cook-top">
+    <button type="button" id="cook-close" class="icon-btn" aria-label="Close cook mode">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="cook-progress" id="cook-progress"></div>
+    <span class="cook-count" id="cook-count"></span>
+  </div>
+  <div class="cook-body" id="cook-body"></div>
+  <div class="cook-nav">
+    <button type="button" id="cook-prev" class="btn-nav">Back</button>
+    <button type="button" id="cook-next" class="btn-nav btn-nav-primary">Next step</button>
+  </div>
+</div>
+
+<!-- =========================== SETTINGS ============================= -->
+<div id="settings-overlay" class="modal-overlay" hidden>
+  <div class="modal">
+    <h2>Settings</h2>
+    <p class="modal-text">By default this app uses the AI configured on the computer running the server. To use your own Anthropic API key instead (recommended if this server is shared), paste it below. It is stored only in this browser and sent with your requests.</p>
+    <input type="password" id="input-apikey" placeholder="sk-ant-..." autocomplete="off" />
+    <div class="modal-actions">
+      <button type="button" id="btn-key-save" class="btn-primary">Save</button>
+      <button type="button" id="btn-key-close" class="btn-ghost">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="scenes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
